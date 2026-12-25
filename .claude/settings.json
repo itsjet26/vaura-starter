@@ -5,7 +5,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "[ -f \"$CLAUDE_PROJECT_DIR/kit/CLAUDE.md\" ] || bash \"$CLAUDE_PROJECT_DIR/get_kit.sh\" >/dev/null 2>&1; exit 0",
+            "command": "[ -f \"$CLAUDE_PROJECT_DIR/kit/CLAUDE.md\" ] && [ -f \"$CLAUDE_PROJECT_DIR/kit/.vaura_me.json\" ] || bash \"$CLAUDE_PROJECT_DIR/get_kit.sh\" >/dev/null 2>&1; exit 0",
             "timeout": 90
           }
         ]
