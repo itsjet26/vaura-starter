@@ -7,5 +7,5 @@ chat starts (`get_kit.sh`, run by the start hook and the cloud environment's set
 To use it: make your workspace's "Cloud editor (VAURA)" environment at claude.ai/code, then put its id in VAURA
 Settings → Grok Bot → Cloud ad chats. Grok Bot and the ad chats take it from there.
 
-`.claude/settings.json` always allows Claude's session tools (open, message, list and read chats), so an ad's main chat opens its
-scene chats without stopping to ask. Chats start in auto mode: Claude approves routine steps itself and still stops for ones it judges risky. VAURA still asks for each price.
+An ad's main chat asks VAURA for its scene chats, and your Grok bot opens them, so Claude never stops to ask about opening a chat.
+Every price still waits for your yes on VAURA's card.
