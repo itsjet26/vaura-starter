@@ -8,4 +8,4 @@ To use it: make your workspace's "Cloud editor (VAURA)" environment at claude.ai
 Settings → Grok Bot → Cloud ad chats. Grok Bot and the ad chats take it from there.
 
 `.claude/settings.json` always allows Claude's session tools (open, message, list and read chats), so an ad's main chat opens its
-scene chats without stopping to ask. It allows nothing else: every other permission works as usual, and VAURA still asks for each price.
+scene chats without stopping to ask. Chats start in auto mode: Claude approves routine steps itself and still stops for ones it judges risky. VAURA still asks for each price.
