@@ -1,1 +1,1 @@
-This branch only tests a wake-up hook. Answer what you are asked in one line, run no tools, start nothing.
+This branch only tests how long a resting chat stays reachable. beat.sh waits, asks for a small public page every 20 seconds and prints one line: run it when your first message asks for it. Nothing else is to be done here.
