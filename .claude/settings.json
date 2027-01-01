@@ -1,55 +1,13 @@
 {
   "hooks": {
-    "SessionStart": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "[ -f \"$CLAUDE_PROJECT_DIR/kit/CLAUDE.md\" ] && [ -f \"$CLAUDE_PROJECT_DIR/kit/.vaura_me.json\" ] || bash \"$CLAUDE_PROJECT_DIR/get_kit.sh\" >/dev/null 2>&1; exit 0",
-            "timeout": 90
-          }
-        ]
-      },
-      {
-        "matcher": "compact",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "python3 \"$CLAUDE_PROJECT_DIR/kit/workflow/scripts/after_summary.py\" 2>/dev/null; exit 0",
-            "timeout": 10
-          }
-        ]
-      }
-    ],
-    "UserPromptSubmit": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "python3 \"$CLAUDE_PROJECT_DIR/kit/tools/status_hook.py\" working",
-            "timeout": 10
-          }
-        ]
-      }
-    ],
     "Stop": [
       {
         "hooks": [
           {
             "type": "command",
-            "command": "python3 \"$CLAUDE_PROJECT_DIR/kit/tools/status_hook.py\" replied",
-            "timeout": 10
-          }
-        ]
-      }
-    ],
-    "Notification": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "python3 \"$CLAUDE_PROJECT_DIR/kit/tools/status_hook.py\" notification",
-            "timeout": 10
+            "command": "n=$(cat /tmp/wakes 2>/dev/null || echo 0); [ $n -ge 2 ] && exit 0; echo $((n+1)) > /tmp/wakes; s=60; [ $n = 1 ] && s=900; a=$(date +%H:%M:%S); sleep $s; echo \"Test wake $((n+1)): started $a, ended $(date +%H:%M:%S). Reply with this line and nothing else.\" >&2; exit 2",
+            "asyncRewake": true,
+            "timeout": 21600
           }
         ]
       }

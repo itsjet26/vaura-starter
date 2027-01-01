@@ -1,3 +1,1 @@
-# VAURA ad chat
-
-If `kit/CLAUDE.md` is missing, run `bash get_kit.sh` first. Then read and follow `kit/CLAUDE.md`: it is all of your rules.
+This branch only tests a wake-up hook. Answer what you are asked in one line, run no tools, start nothing.
