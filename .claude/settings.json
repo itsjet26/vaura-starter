@@ -39,6 +39,12 @@
             "type": "command",
             "command": "python3 \"$CLAUDE_PROJECT_DIR/kit/tools/status_hook.py\" replied",
             "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "! grep -qs listen_itself \"$CLAUDE_PROJECT_DIR/kit/tools/vaura.py\" || [ ! -f \"$CLAUDE_PROJECT_DIR/kit/.vaura_me.json\" ] || VAURA_LISTEN_MIN=355 python3 \"$CLAUDE_PROJECT_DIR/kit/tools/vaura.py\" listen --self",
+            "asyncRewake": true,
+            "timeout": 21600
           }
         ]
       }
