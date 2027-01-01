@@ -1,16 +1,5 @@
 {
-  "hooks": {
-    "Stop": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "[ -f \"$CLAUDE_PROJECT_DIR/.nohook\" ] && exit 0; n=$(cat /tmp/wakes 2>/dev/null || echo 0); [ $n -ge 2 ] && exit 0; echo $((n+1)) > /tmp/wakes; s=360; [ $n = 1 ] && s=1200; bash \"$CLAUDE_PROJECT_DIR/beat.sh\" $s \"hook $((n+1))\" >&2; echo \"Reply with the TEST line and nothing else.\" >&2; exit 2",
-            "asyncRewake": true,
-            "timeout": 21600
-          }
-        ]
-      }
-    ]
+  "env": {
+    "BASH_MAX_TIMEOUT_MS": "86400000"
   }
 }
